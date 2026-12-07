@@ -1,0 +1,83 @@
+@import 'tailwindcss';
+
+@theme {
+	--font-sans: 'IBM Plex Sans', ui-sans-serif, system-ui, sans-serif;
+	--font-display: 'Archivo', ui-sans-serif, system-ui, sans-serif;
+
+	/* Brand palette — from the GCG logo greens */
+	--color-ink: #0b1f1a; /* primary dark */
+	--color-deep: #13332b; /* dark panels, CTA bands */
+	--color-line: #2e4a41; /* borders on dark */
+	--color-moss: #4a6a5f; /* outline buttons on dark */
+	--color-mint: #8fd6b4; /* accent */
+	--color-leaf: #1e9a63; /* logo green: icons, numbers */
+	--color-forest: #157a4e; /* green text on light */
+	--color-tag: #ddf1e6;
+	--color-tag-ink: #125e3d;
+	--color-paper: #fafaf7; /* page background */
+	--color-panel: #edefe6; /* light panels, cards */
+	--color-rule: #cfd3c7; /* borders on light */
+	--color-muted: #4a5d56; /* body text on light */
+	--color-body: #3e4d47;
+	--color-mist: #c3d4cd; /* body text on dark */
+	--color-sage: #a9c2b8; /* muted text on dark */
+}
+
+/* Archivo set wide, like the original Neue Plak Extended */
+@utility font-display {
+	font-family: var(--font-display);
+	font-stretch: 125%;
+}
+
+@layer base {
+	html {
+		scroll-behavior: smooth;
+		-webkit-text-size-adjust: 100%;
+	}
+	body {
+		@apply bg-paper font-sans text-ink antialiased;
+	}
+	:focus-visible {
+		outline: 3px solid var(--color-leaf);
+		outline-offset: 3px;
+	}
+	@media (prefers-reduced-motion: reduce) {
+		html {
+			scroll-behavior: auto;
+		}
+		*,
+		*::before,
+		*::after {
+			animation-duration: 0.01ms !important;
+			animation-iteration-count: 1 !important;
+			transition-duration: 0.01ms !important;
+		}
+	}
+}
+
+@utility eyebrow {
+	font-size: 0.8125rem;
+	font-weight: 600;
+	letter-spacing: 0.12em;
+	text-transform: uppercase;
+}
+
+/* Sector ticker */
+@keyframes ticker {
+	to {
+		transform: translateX(-50%);
+	}
+}
+@utility animate-ticker {
+	animation: ticker 70s linear infinite;
+}
+
+/* Photo zoom on hover inside cards */
+@utility zoom-on-hover {
+	& img {
+		transition: transform 0.5s ease;
+	}
+	&:hover img {
+		transform: scale(1.04);
+	}
+}
